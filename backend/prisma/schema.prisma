@@ -1,0 +1,48 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Destination {
+  id                   Int       @id @default(autoincrement())
+  name                 String
+  short_desc           String?
+  location             String?
+  price_from           Int?
+  image_background     String?   @map("image_background")
+  image_carousel       String?   @map("image_carousel")
+  whatsapp_number      String?   @map("whatsapp_number")
+  wa_message_template  String?   @map("wa_message_template")
+  is_featured          Boolean   @default(false)
+  created_at           DateTime  @default(now())
+  packages             Package[]
+  trips                Trip[]
+}
+
+model Package {
+  id             Int      @id @default(autoincrement())
+  name           String
+  price          Int
+  description    String
+  destination    Destination @relation(fields: [destinationId], references: [id])
+  destinationId  Int
+  created_at     DateTime @default(now())
+}
+
+model Trip {
+  id                Int         @id @default(autoincrement())
+  name              String
+  description       String?
+  duration          String?     // e.g., "3H 2M", "5 hari 4 malam"
+  price             Int?
+  min_participants   Int?        @map("min_participants")
+  image_url         String?     @map("image_url")
+  image_description String?     @map("image_description") // Deskripsi untuk image, nanti user tambahkan
+  destination       Destination @relation(fields: [destinationId], references: [id])
+  destinationId     Int
+  created_at        DateTime    @default(now())
+}

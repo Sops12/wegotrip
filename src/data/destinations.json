@@ -1,0 +1,35 @@
+[
+  {
+    "id": 1,
+    "name": "Pulau Seribu Adventure",
+    "short_desc": "Open trip ke Pulau Seribu, snorkeling dan island hopping.",
+    "location": "Kepulauan Seribu, Jakarta",
+    "price_from": 350000,
+    "hero_image_path": "/wegotrip/hero-1.jpg",
+    "whatsapp_number": "628119876543",
+    "wa_message_template": "Halo, saya tertarik dengan paket {{name}} (mulai dari Rp {{price_from}}). Apakah masih tersedia?",
+    "is_featured": true,
+    "created_at": "2025-11-01T08:00:00Z",
+    "images": [
+      "/wegotrip/hero-1.jpg",
+      "/wegotrip/gallery-1.jpg",
+      "/wegotrip/gallery-2.jpg"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Bali Sunset Escape",
+    "short_desc": "Open trip ke Bali, sunset, dan trekking ringan.",
+    "location": "Bali",
+    "price_from": 450000,
+    "hero_image_path": "/wegotrip/hero-2.jpg",
+    "whatsapp_number": "628123456789",
+    "wa_message_template": "Hi, mau tanya untuk paket {{name}} di {{location}}. Harga mulai Rp {{price_from}} kan?",
+    "is_featured": false,
+    "created_at": "2025-10-20T09:00:00Z",
+    "images": [
+      "/wegotrip/hero-2.jpg",
+      "/wegotrip/gallery-bali-1.jpg"
+    ]
+  }
+]
